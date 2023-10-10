@@ -3,9 +3,8 @@ This page contains all the important notes related to Spring framework, for my q
 The **detailed steps** involved in initializing a java bean
 * **Configure the Spring container**: In the Spring configuration file (XML or Java-based configuration), specify the component scan base package to let Spring know where to find the annotated beans. This can be done using the <context:component-scan> element in XML configuration or by using the @ComponentScan annotation in Java-based configuration.
 
-          `// Configure the Spring container (XML configuration)
-           <context:component-scan base-package="com.example"/>`
-
+          // Configure the Spring container (XML configuration)
+          <context:component-scan base-package="com.example"/>
 * **Declare the class as a Spring Bean**: Annotate the class with the appropriate annotation to declare it as a Spring Bean. 
 <br>In Spring, commonly used annotations are @Component, @Service, @Repository, or @Controller. Choose the appropriate annotation based on the role of the bean. Other option is to declare the complete definition of bean in xml file
 
@@ -20,5 +19,43 @@ declaration, the specified initialization method is called.
 will be called.
 * If the bean implements DisposableBean, it will call the destroy() method.
 
+**Popular Annotations:**
+<br>@Configuration: When spring container encounters an class with this annotation, it looks for bean instance definitions in the class which are java methods those are decorated with @Bean annotation.
+<br>@Bean: This annotation is used to explicitly define a method as a bean definition method. It is typically used in Java-based configuration to declare beans within a configuration class. Example code is shown below:
 
-          `
+        @Configuration
+        public class AppConfig {
+    
+           @Bean
+           public MyBean myBean() {
+               return new MyBean();
+           }
+    
+           @Bean(name = "otherBean")
+           public OtherBean otherBean() {
+               return new OtherBean(myBean());
+           }
+        }
+
+<br>@Component: This annotation is used to declare a class as a Spring bean. Spring will automatically detect and instantiate the classes with this annotation during the component scan. It serves as a generic stereotype annotation.
+<br>@Service: This annotation is a specialization of @Component and is typically used to annotate classes that handle business logic or perform specific services. It is commonly used in the service layer of an application.
+<br>@Repository: This annotation is also a specialization of @Component, and it is used to indicate that a class is responsible for database operations, such as data access and persistence. It is commonly used in the DAO (Data Access Object) layer.
+
+So, what is the difference between component, service and repository annotations?
+<br>There is no significance difference between component and service annotations as of now. Service annotation is an alias for component. However, the service annotation may contain some special feature in future releases.
+<br>The repository annotation does something special in addition to what component annotation provides. Spring lets exception translation be applied transparently through the @Repository annotation. Check the below code,
+ 
+        @Repository
+        public class ProductDaoImpl implements ProductDao {
+	    // class body here...
+        }
+
+        <beans>
+	    <!-- Exception translation bean post processor -->
+	    <bean class="org.springframework.dao.annotation.**PersistenceExceptionTranslationPostProcessor**"/>
+	    <bean id="myProductDao" class="product.ProductDaoImpl"/>
+        </beans>
+
+The postprocessor automatically looks for all exception translators (implementations of the PersistenceExceptionTranslator interface) and advises all beans marked with the @Repository annotation so that the discovered translators can intercept and apply the appropriate translation on the thrown exceptions.
+<br>@Controller: This annotation is used to mark a class as a controller component in the MVC architecture. It handles the request-response cycle and is primarily used in web applications. It works in conjunction with @RequestMapping to map requests to specific methods.
+<br>@Autowired: This annotation provides more fine-grained control over where and how autowiring should be accomplished. It can be used to autowire bean on the setter method, on the constructor, on a property or on methods with arbitrary names and/or multiple arguments.
