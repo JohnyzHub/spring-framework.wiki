@@ -52,7 +52,7 @@ So, what is the difference between component, service and repository annotations
 
         <beans>
 	    <!-- Exception translation bean post processor -->
-	    <bean class="org.springframework.dao.annotation.**PersistenceExceptionTranslationPostProcessor**"/>
+	    <bean class="org.springframework.dao.annotation.PersistenceExceptionTranslationPostProcessor"/>
 	    <bean id="myProductDao" class="product.ProductDaoImpl"/>
         </beans>
 
