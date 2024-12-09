@@ -1,5 +1,29 @@
 This page contains all the important notes related to Spring framework, for my quick reference.
 
+## Inversion of Control(IoC):
+IoC is a design principle in software programming that aims to decouple the components of a system by inverting the flow of control. Traditionally, in a procedural programming model, the application code controls the flow of the program. In contrast, with IoC, the control flow is inverted—an external entity (often a framework or the runtime environment) takes over the responsibility of calling and managing the components.
+
+Some key benefits of using IoC include:
+
+* Reduced coupling between components
+* Improved modularity and testability
+* Easier maintenance and updates
+* Ability to swap implementations without changing dependent code
+
+**Implementation Techniques**
+There are several ways to implement IoC:
+
+* **Dependency Injection** - Passing dependencies into a class constructor
+* **Service Locator** - Using a central registry to obtain services
+* **Event-driven programming** - Registering callbacks for events
+* **Template Method pattern** - Deferring some steps to subclasses
+
+Dependency Injection and Service Locator are the most common approaches used in modern frameworks.
+refer this weblink to understand the service locator pattern in detail. [service-locator-pattern](https://www.baeldung.com/java-service-locator-pattern)
+
+Spring Framework provides built-in support for the Service Locator pattern through its ApplicationContext interface.
+
+
 The **detailed steps** involved in initializing a java bean
 * **Configure the Spring container**: In the Spring configuration file (XML or Java-based configuration), specify the component scan base package to let Spring know where to find the annotated beans. This can be done using the <context:component-scan> element in XML configuration or by using the @ComponentScan annotation in Java-based configuration.
 
@@ -11,8 +35,7 @@ The **detailed steps** involved in initializing a java bean
 * Spring populates all of the properties as specified in the bean definition (DI).
 * If the bean implements BeanNameAware interface, spring passes the bean’s id to setBeanName() method.
 * If Bean implements BeanFactoryAware interface, spring passes the beanfactory to setBeanFactory() method.
-* If there are any bean BeanPostProcessors associated with the bean, Spring calls postProcesserBeforeInitial
-ization() method.
+* If there are any bean BeanPostProcessors associated with the bean, Spring calls postProcesserBeforeInitialization() method.
 * If the bean implements IntializingBean, its afterPropertySet() method is called. If the bean has init method
 declaration, the specified initialization method is called.
 * If there are any BeanPostProcessors associated with the bean, their postProcessAfterInitialization() methods
