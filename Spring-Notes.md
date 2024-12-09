@@ -19,9 +19,11 @@ declaration, the specified initialization method is called.
 will be called.
 * If the bean implements DisposableBean, it will call the destroy() method.
 
-**Popular Annotations:**
-<br>@Configuration: When spring container encounters an class with this annotation, it looks for bean instance definitions in the class which are java methods those are decorated with @Bean annotation.
-<br>@Bean: This annotation is used to explicitly define a method as a bean definition method. It is typically used in Java-based configuration to declare beans within a configuration class. Example code is shown below:
+## **Popular Annotations:**
+
+**@Configuration**: When spring container encounters an class with this annotation, it looks for bean instance definitions in the class which are java methods those are decorated with @Bean annotation.
+
+**@Bean**: This annotation is used to explicitly define a method as a bean definition method. It is typically used in Java-based configuration to declare beans within a configuration class. Example code is shown below:
 
         @Configuration
         public class AppConfig {
@@ -37,10 +39,13 @@ will be called.
            }
         }
 
-<br>@Component: This annotation is used to declare a class as a Spring bean. Spring will automatically detect and instantiate the classes with this annotation during the component scan. It serves as a generic stereotype annotation.
-<br>@Service: This annotation is a specialization of @Component and is typically used to annotate classes that handle business logic or perform specific services. It is commonly used in the service layer of an application.
-<br>@Repository: This annotation is also a specialization of @Component, and it is used to indicate that a class is responsible for database operations, such as data access and persistence. It is commonly used in the DAO (Data Access Object) layer.
+**@Component**: This annotation is used to declare a class as a Spring bean. Spring will automatically detect and instantiate the classes with this annotation during the component scan. It serves as a generic stereotype annotation.
 
+**@Service**: This annotation is a specialization of @Component and is typically used to annotate classes that handle business logic or perform specific services. It is commonly used in the service layer of an application.
+
+**@Repository**: This annotation is also a specialization of @Component, and it is used to indicate that a class is responsible for database operations, such as data access and persistence. It is commonly used in the DAO (Data Access Object) layer.
+
+**component vs service vs repository:**
 So, what is the difference between component, service and repository annotations?
 <br>There is no significance difference between component and service annotations as of now. Service annotation is an alias for component. However, the service annotation may contain some special feature in future releases.
 <br>The repository annotation does something special in addition to what component annotation provides. Spring lets exception translation be applied transparently through the @Repository annotation. Check the below code,
@@ -57,11 +62,17 @@ So, what is the difference between component, service and repository annotations
         </beans>
 
 The postprocessor automatically looks for all exception translators (implementations of the PersistenceExceptionTranslator interface) and advises all beans marked with the @Repository annotation so that the discovered translators can intercept and apply the appropriate translation on the thrown exceptions.
-<br>@Controller: This annotation is used to mark a class as a controller component in the MVC architecture. It handles the http request-response cycle and is primarily used in web applications. It works in conjunction with @RequestMapping to map requests to specific methods.
-<br>@Autowired: This annotation provides more fine-grained control over where and how autowiring should be accomplished. It can be used to autowire bean on the setter method, on the constructor, on a property or on methods with arbitrary names and/or multiple arguments.
-<br>@Primary: If there are multiple beans eligible to be autowired for a dependency injection, the bean annotated with primary takes precedence.
-<br>@Qualifier: If there are multiple beans eligible to be autowired, the bean that matches the qualifier will be injected.
+
+**@Controller**: This annotation is used to mark a class as a controller component in the MVC architecture. It handles the http request-response cycle and is primarily used in web applications. It works in conjunction with @RequestMapping to map requests to specific methods.
+
+**@Autowired**: This annotation provides more fine-grained control over where and how autowiring should be accomplished. It can be used to autowire bean on the setter method, on the constructor, on a property or on methods with arbitrary names and/or multiple arguments.
+
+**@Primary**: If there are multiple beans eligible to be autowired for a dependency injection, the bean annotated with primary takes precedence.
+
+**@Qualifier**: If there are multiple beans eligible to be autowired, the bean that matches the qualifier will be injected.
 <br>so, what is the difference between primary and qualifier?
-<br>If there is a ambiguity in the autowired bean to decide which bean should be injected, if the qualifier is specified, the bean matches the qualifier takes the precedence otherwise the bean annotated with primary becomes the default choice.
-<br>@Scope: The default scope of a bean in spring IOC container is singleton. The other available scopes are prototype, request, session, application and websocket.
-<br>@RestController: This annotation is added to increase the support for REST API development. Instead of returning HTML(like in controller), this annotation supports xml and json data types. This annotation bundles the @ResponseBody annotation automatically, resulting concise code.
+If there is a ambiguity in the autowired bean to decide which bean should be injected, if the qualifier is specified, the bean matches the qualifier takes the precedence otherwise the bean annotated with primary becomes the default choice.
+
+**@Scope**: The default scope of a bean in spring IOC container is singleton. The other available scopes are prototype, request, session, application and websocket.
+
+**@RestController**: This annotation is added to increase the support for REST API development. Instead of returning HTML(like in controller), this annotation supports xml and json data types. This annotation bundles the @ResponseBody annotation automatically, resulting concise code.
