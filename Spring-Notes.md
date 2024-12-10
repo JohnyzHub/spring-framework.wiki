@@ -63,6 +63,13 @@ will be called.
            }
         }
 
+
+**Stereo type annotation**: a stereotype annotation is a specialized annotation that marks a class with a particular role or purpose in the application. These annotations help the framework identify and manage components more effectively.
+<br>the below picture shows the most popular stereotype annotations, from spring package structure:
+
+![image](https://github.com/user-attachments/assets/e51a56d9-36fd-44be-b280-93827895f503)
+
+
 **@Component**: This annotation is used to declare a class as a Spring bean. Spring will automatically detect and instantiate the classes with this annotation during the component scan. It serves as a generic stereotype annotation.
 
 **@Service**: This annotation is a specialization of @Component and is typically used to annotate classes that handle business logic or perform specific services. It is commonly used in the service layer of an application.
@@ -87,6 +94,13 @@ So, what is the difference between component, service and repository annotations
 
 The postprocessor automatically looks for all exception translators (implementations of the PersistenceExceptionTranslator interface) and advises all beans marked with the @Repository annotation so that the discovered translators can intercept and apply the appropriate translation on the thrown exceptions. 
 <br>Translates native resource exceptions to Spring's [DataAccessException](https://docs.spring.io/spring-framework/docs/3.0.6.RELEASE_to_3.1.0.BUILD-SNAPSHOT/3.0.6.RELEASE/org/springframework/dao/DataAccessException.html) hierarchy. Autodetects beans that implement the [PersistenceExceptionTranslator](https://docs.spring.io/spring-framework/docs/3.0.6.RELEASE_to_3.1.0.BUILD-SNAPSHOT/3.0.6.RELEASE/org/springframework/dao/support/PersistenceExceptionTranslator.html) interface, which are subsequently asked to translate candidate exceptions.
+
+Key Points to Consider:
+* The PersistenceExceptionTranslationPostProcessor needs to be explicitly configured in XML configuration
+* Use @Repository annotation on your repository interfaces.
+* Ensure proper configuration of data source, entity manager factory, and transaction manager.
+
+please refer this weblink for more details: [orm-exception-translation](https://docs.spring.io/spring-framework/reference/data-access/orm/general.html#orm-exception-translation)
 
 **@Autowired**: This annotation provides more fine-grained control over where and how autowiring should be accomplished. It can be used to autowire bean on the setter method, on the constructor, on a property or on methods with arbitrary names and/or multiple arguments.
 
@@ -130,3 +144,5 @@ public class SimpleBookRestController {
 ```
 
 refer this weblink for detailed explanation: [spring-controller-vs-restcontroller](https://www.baeldung.com/spring-controller-vs-restcontroller)
+
+**@ComponentScan**: this annotation configures component scanning directives for use with @Configuration classes. this annotation provides support parallel with Spring XML's <context:component-scan> element. 
