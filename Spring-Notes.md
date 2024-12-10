@@ -19,6 +19,7 @@ There are several ways to implement IoC:
 * **Template Method pattern** - Deferring some steps to subclasses
 
 Dependency Injection and Service Locator are the most common approaches used in modern frameworks.
+
 refer this weblink to understand the service locator pattern in detail. [service-locator-pattern](https://www.baeldung.com/java-service-locator-pattern)
 
 Spring Framework provides built-in support for the Service Locator pattern through its ApplicationContext interface.
@@ -84,18 +85,48 @@ So, what is the difference between component, service and repository annotations
 	    <bean id="myProductDao" class="product.ProductDaoImpl"/>
         </beans>
 
-The postprocessor automatically looks for all exception translators (implementations of the PersistenceExceptionTranslator interface) and advises all beans marked with the @Repository annotation so that the discovered translators can intercept and apply the appropriate translation on the thrown exceptions.
-
-**@Controller**: This annotation is used to mark a class as a controller component in the MVC architecture. It handles the http request-response cycle and is primarily used in web applications. It works in conjunction with @RequestMapping to map requests to specific methods.
+The postprocessor automatically looks for all exception translators (implementations of the PersistenceExceptionTranslator interface) and advises all beans marked with the @Repository annotation so that the discovered translators can intercept and apply the appropriate translation on the thrown exceptions. 
+<br>Translates native resource exceptions to Spring's [DataAccessException](https://docs.spring.io/spring-framework/docs/3.0.6.RELEASE_to_3.1.0.BUILD-SNAPSHOT/3.0.6.RELEASE/org/springframework/dao/DataAccessException.html) hierarchy. Autodetects beans that implement the [PersistenceExceptionTranslator](https://docs.spring.io/spring-framework/docs/3.0.6.RELEASE_to_3.1.0.BUILD-SNAPSHOT/3.0.6.RELEASE/org/springframework/dao/support/PersistenceExceptionTranslator.html) interface, which are subsequently asked to translate candidate exceptions.
 
 **@Autowired**: This annotation provides more fine-grained control over where and how autowiring should be accomplished. It can be used to autowire bean on the setter method, on the constructor, on a property or on methods with arbitrary names and/or multiple arguments.
 
 **@Primary**: If there are multiple beans eligible to be autowired for a dependency injection, the bean annotated with primary takes precedence.
 
 **@Qualifier**: If there are multiple beans eligible to be autowired, the bean that matches the qualifier will be injected.
-<br>so, what is the difference between primary and qualifier?
+
+**Primary vs Qualifier**:
 If there is a ambiguity in the autowired bean to decide which bean should be injected, if the qualifier is specified, the bean matches the qualifier takes the precedence otherwise the bean annotated with primary becomes the default choice.
 
 **@Scope**: The default scope of a bean in spring IOC container is singleton. The other available scopes are prototype, request, session, application and websocket.
 
+**@Controller**: This annotation is used to mark a class as a controller component in the MVC architecture. It handles the http request-response cycle and is primarily used in web applications. It works in conjunction with @RequestMapping to map requests to specific methods.
+
+**@RequestMapping**: This annotation is used to map web requests onto specific handler methods in the controller class.
+
+**@ResponseBody**: This is used to indicate that the return value of a controller method should be directly written to the HTTP response body
+
+```
+@Controller
+@RequestMapping("books")
+public class SimpleBookController {
+    @GetMapping("/{id}", produces = "application/json")
+    public @ResponseBody Book getBook(@PathVariable int id) {
+        return findBookById(id);
+    }
+}
+```
+
 **@RestController**: This annotation is added to increase the support for REST API development. Instead of returning HTML(like in controller), this annotation supports xml and json data types. This annotation bundles the @ResponseBody annotation automatically, resulting concise code.
+
+```
+@RestController
+@RequestMapping("books-rest")
+public class SimpleBookRestController {
+    @GetMapping("/{id}", produces = "application/json")
+    public Book getBook(@PathVariable int id) {
+        return findBookById(id);
+    }
+}
+```
+
+refer this weblink for detailed explanation: [spring-controller-vs-restcontroller](https://www.baeldung.com/spring-controller-vs-restcontroller)
