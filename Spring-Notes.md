@@ -145,4 +145,9 @@ public class SimpleBookRestController {
 
 refer this weblink for detailed explanation: [spring-controller-vs-restcontroller](https://www.baeldung.com/spring-controller-vs-restcontroller)
 
-**@ComponentScan**: this annotation configures component scanning directives for use with @Configuration classes. this annotation provides support parallel with Spring XML's <context:component-scan> element. 
+**@ComponentScan**: this annotation configures component scanning directives for use with @Configuration classes. this annotation provides support parallel with Spring XML's <context:component-scan> element.
+
+**@ConfigurationPropertie**: is used to bind external properties from configuration file to a Java bean. 
+<br>this weblink has various code examples related to this annotation, [configuration-properties-examples](https://mkyong.com/spring-boot/spring-boot-configurationproperties-example/)
+
+**ResponseStatusException**: This is a class for the exception handling mechanism introduced in Spring 5. we can create an instance of it providing an HttpStatus and optionally a reason and a cause. refer this link for an in depth explanation: [exception-handling](https://www.baeldung.com/exception-handling-for-rest-with-spring)
